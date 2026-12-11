@@ -216,7 +216,7 @@ jobs:
             # discarded after the job; the output is the same kind of OCI tar, so scan, SBOM, push and digest
             # check below are unchanged. No cache: fresh builder per job, --no-cache, --pull.
             docker buildx create --name "pipeline-$GITHUB_RUN_ID" --driver docker-container --use \
-              --driver-opt "image=moby/buildkit:v0.35.1@sha256:baf6138eb8c37644800c7c913fba051e840ebb9ba13eaf92d92ef9a1712d0b4c" >/dev/null
+              --driver-opt "image=moby/buildkit:v0.35.2@sha256:806a47f64ca083ba5729962932a9a5221cce2caf09948e20e671161835091f0c" >/dev/null
             target=(); [ -n "$TARGET" ] && target=(--target "$TARGET")
             # --provenance/--sbom=false: one plain image manifest in index.json, like bk (provenance and SBOM are
             # produced and signed by this workflow, not by BuildKit).
