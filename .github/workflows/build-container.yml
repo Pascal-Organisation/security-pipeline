@@ -95,7 +95,7 @@ env:
   # equal to the VERSION file and the release tag.
   PIPELINE_VERSION: v3.4.5
   # same pin as in ci.yml (Renovate moves both)
-  TOOLBOX: ghcr.io/pascal-organisation/ci-toolbox:latest@sha256:717a145f3cda7aaac550077e12e8ae29984f7f87b30367e989d48b3a3d3d6cc5
+  TOOLBOX: ghcr.io/pascal-organisation/ci-toolbox:latest@sha256:021c364b56ff6ec577c0a02a783d9e3ac8b79663a26dfb76539ad43ae72c2c2a
 
 jobs:
   # A direct push still lands in git on GitHub Free; it just never gets signed.
