@@ -174,7 +174,8 @@ jobs:
           done
           if [ "$old" = "$DIGEST" ]; then echo "Pin already at $DIGEST: no PR."; exit 0; fi
           # an open PR that already carries this digest: nothing to do (do not restart its CI)
-          if gh api "repos/$REPO/contents/${files[0]}?ref=$branch" -H "Accept: application/vnd.github.raw" 2>/dev/null | grep -qF "$DIGEST"; then
+          pinned="$(raw "${files[0]}" "$branch" 2>/dev/null || true)"   # empty when the branch does not exist
+          if grep -qF "$DIGEST" <<<"$pinned"; then
             pr="$(gh pr list -R "$REPO" --head "$branch" --state open --json number --jq '.[0].number // empty')"
             if [ -n "$pr" ]; then echo "PR #$pr already pins $DIGEST."; exit 0; fi
           fi

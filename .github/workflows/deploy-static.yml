@@ -128,13 +128,15 @@ jobs:
           [[ "$REQUIRED" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "::error::bad required-file"; exit 1; }
           [ -s "$FILE" ] || { echo "::error::$FILE missing or empty"; exit 1; }
           # Only regular files and directories, no absolute paths, no '..', no links.
-          if tar -tvzf "$FILE" | awk '{print substr($1,1,1)}' | grep -qv '^[-d]$'; then
+          # List first, then match: `tar | grep -q` under pipefail can report "no match" although there is one (SC2337).
+          long="$(tar -tvzf "$FILE")"; names="$(tar -tzf "$FILE")"
+          if grep -qv '^[-d]' <<<"$long"; then
             echo "::error::archive contains links or special files"; exit 1
           fi
-          if tar -tzf "$FILE" | grep -qE '(^/|(^|/)\.\.(/|$))'; then
+          if grep -qE '(^/|(^|/)\.\.(/|$))' <<<"$names"; then
             echo "::error::archive contains absolute or parent paths"; exit 1
           fi
-          tar -tzf "$FILE" | grep -qxE "(\./)?${REQUIRED//./\\.}" || { echo "::error::no $REQUIRED at the archive root"; exit 1; }
+          grep -qxE "(\./)?${REQUIRED//./\\.}" <<<"$names" || { echo "::error::no $REQUIRED at the archive root"; exit 1; }
           echo "SHA256=$(sha256sum "$FILE" | cut -d' ' -f1)" >> "$GITHUB_ENV"
 
       - id: record
