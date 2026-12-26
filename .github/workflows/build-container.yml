@@ -337,8 +337,10 @@ jobs:
         run: |
           tar="$RUNNER_TEMP/in/image.tar"
           [ -f "$tar" ] || { echo "::error::artifact has no image.tar"; exit 1; }
-          if tar -tvf "$tar" | grep -qv '^[-d]'; then echo "::error::image tar contains links or special files"; exit 1; fi
-          if tar -tf "$tar" | grep -Evq '^(\./)?(index\.json|oci-layout|blobs/?|blobs/sha256/?|blobs/sha256/[a-f0-9]{64})$'; then
+          # List first, then match: `tar | grep -q` under pipefail can report "no match" although there is one (SC2337).
+          long="$(tar -tvf "$tar")"; names="$(tar -tf "$tar")"
+          if grep -qv '^[-d]' <<<"$long"; then echo "::error::image tar contains links or special files"; exit 1; fi
+          if grep -Evq '^(\./)?(index\.json|oci-layout|blobs/?|blobs/sha256/?|blobs/sha256/[a-f0-9]{64})$' <<<"$names"; then
             echo "::error::image tar contains unexpected paths"; exit 1
           fi
           layout="$RUNNER_TEMP/image-layout"; mkdir -p "$layout"

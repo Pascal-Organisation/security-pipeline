@@ -44,7 +44,8 @@ jobs:
           git merge-base --is-ancestor "$commit" origin/main || { echo "::error::tagged commit $commit is not on main"; exit 1; }
           v="$(git show "$commit:VERSION" | tr -d '[:space:]')"
           [ "$v" = "$TAG" ] || { echo "::error::VERSION at the tagged commit is $v, tag is $TAG"; exit 1; }
-          git show "$commit:.github/workflows/build-container.yml" | grep -qxF "  PIPELINE_VERSION: $TAG" \
+          builder="$(git show "$commit:.github/workflows/build-container.yml")"
+          grep -qxF "  PIPELINE_VERSION: $TAG" <<<"$builder" \
             || { echo "::error::PIPELINE_VERSION in build-container.yml differs from $TAG"; exit 1; }
           echo "Verified $TAG -> $commit (signed, annotated, on main, versions agree)"
 
