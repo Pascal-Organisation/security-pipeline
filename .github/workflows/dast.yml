@@ -37,8 +37,8 @@ permissions: {}
 env:
   ZAP_IMAGE: ghcr.io/zaproxy/zaproxy:2.17.1@sha256:fe2488fefce791fb4cb8588a19b0a3b055f50c66fb6fb729e0f91e3a2c9d88d8
   # Templates pinned to a release instead of "whatever is newest at scan time".
-  NUCLEI_TEMPLATES_REF: "v10.5.5"
-  NUCLEI_TEMPLATES_SHA: 7d56adf81c64cc2473d828efbbf728b926667db1
+  NUCLEI_TEMPLATES_REF: "v10.5.7"
+  NUCLEI_TEMPLATES_SHA: 65c4044bb04335e6f8cb56f1285d7acf62c27776
   NUCLEI_IMAGE: projectdiscovery/nuclei:v3.11.1@sha256:582d5546902e67052097cb2d07296c642d50a1afc5e44623cb038845df9a32eb
 
 jobs:
